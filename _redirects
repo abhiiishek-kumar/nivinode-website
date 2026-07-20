@@ -1,100 +1,11 @@
-# ═══════════════════════════════════════════════════════
-# NiviNode — Cloudflare Pages _redirects file
-# Format: SOURCE  DESTINATION  STATUS_CODE
-# 301 = permanent redirect (SEO-safe)
-# 302 = temporary redirect
-# 404 = custom 404 page
-# ═══════════════════════════════════════════════════════
+# NiviNode — Cloudflare Pages _redirects
 
-# ── WWW → non-www (canonical) ───────────────────────────
+# WWW → non-www
 https://www.nivinode.com/*  https://nivinode.com/:splat  301
 
-# ── .html → clean URL (canonical) ───────────────────────
-/index.html        /              301
-/work.html         /work          301
-/services.html     /services      301
-/pricing.html      /pricing       301
-/about.html        /about         301
-/blog.html         /blog          301
-/contact.html      /contact       301
-/privacy.html      /privacy       301
+# WhatsApp shortcuts
+/whatsapp  https://wa.me/918796410163?text=Hi%20NiviNode  302
+/wa        https://wa.me/918796410163?text=Hi%20NiviNode  302
 
-# ── Trailing slash cleanup ──────────────────────────────
-/index/            /              301
-/work/             /work          301
-/services/         /services      301
-/pricing/          /pricing       301
-/about/            /about         301
-/blog/             /blog          301
-/contact/          /contact       301
-
-# ── Clean URL support (no .html) ───────────────────────
-/work              /work.html     200
-/services          /services.html 200
-/pricing           /pricing.html  200
-/about             /about.html    200
-/blog              /blog.html     200
-/contact           /contact.html  200
-/privacy           /privacy.html  200
-
-# ── Specialty service pages — clean URLs ───────────────
-/dentist-website          /dentist-website-india.html          200
-/dermatologist-website    /dermatologist-website-india.html    200
-/physiotherapy-website    /physiotherapy-website-india.html    200
-/general-physician        /general-physician-website-india.html 200
-/ivf-clinic               /ivf-clinic-website-india.html       200
-/gynaecologist-website    /gynaecologist-website-india.html    200
-/ent-clinic               /ent-clinic-website-india.html       200
-
-# ── Specialty .html → clean URL ─────────────────────────
-/dentist-website-india.html          /dentist-website          301
-/dermatologist-website-india.html    /dermatologist-website    301
-/physiotherapy-website-india.html    /physiotherapy-website    301
-/general-physician-website-india.html /general-physician       301
-/ivf-clinic-website-india.html       /ivf-clinic               301
-/gynaecologist-website-india.html    /gynaecologist-website    301
-/ent-clinic-website-india.html       /ent-clinic               301
-
-# ── Old service path redirects ─────────────────────────
-/services/dentist-website          /dentist-website          301
-/services/dermatologist-website    /dermatologist-website    301
-/services/physiotherapy-website    /physiotherapy-website    301
-/services/general-physician        /general-physician        301
-/services/ivf-clinic               /ivf-clinic               301
-/services/gynaecologist-website    /gynaecologist-website    301
-/services/ent-clinic               /ent-clinic               301
-
-# ── Common typo/guessed URLs → correct pages ───────────
-/home            /              301
-/homepage        /              301
-/price           /pricing       301
-/prices          /pricing       301
-/plans           /pricing       301
-/portfolio       /work          301
-/projects        /work          301
-/our-work        /work          301
-/get-in-touch    /contact       301
-/reach-us        /contact       301
-/hire-us         /contact       301
-/who-we-are      /about         301
-/our-story       /about         301
-/articles        /blog          301
-/posts           /blog          301
-
-# ── Specific specialty page aliases ────────────────────
-/dentist         /dentist-website          301
-/dental          /dentist-website          301
-/skin-doctor     /dermatologist-website    301
-/dermatology     /dermatologist-website    301
-/physio          /physiotherapy-website    301
-/gp              /general-physician        301
-/ivf             /ivf-clinic               301
-/ent             /ent-clinic               301
-
-# ── WhatsApp direct link shortcut ──────────────────────
-/whatsapp        https://wa.me/918796410163?text=Hi%20NiviNode%2C%20I%20want%20a%20free%20demo.  302
-/wa              https://wa.me/918796410163?text=Hi%20NiviNode%2C%20I%20want%20a%20free%20demo.  302
-/chat            https://wa.me/918796410163?text=Hi%20NiviNode%2C%20I%20want%20a%20free%20demo.  302
-
-# ── 404 fallback — always last ──────────────────────────
+# 404 fallback
 /*  /404.html  404
