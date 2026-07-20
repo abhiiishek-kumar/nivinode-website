@@ -1,0 +1,17 @@
+{
+  "name": "nivinode-website",
+  "version": "1.0.0",
+  "description": "NiviNode - Clinic website design for Indian doctors",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "minify:css": "cleancss -o dist/style.css style.css",
+    "minify:js": "terser main.js -o dist/main.js -c -m",
+    "minify:html": "html-minifier-terser --collapse-whitespace --remove-comments --minify-css true --minify-js true"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^4.3.0",
+    "html-minifier-terser": "^7.2.0",
+    "terser": "^5.31.0"
+  }
+}

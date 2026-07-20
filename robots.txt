@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Block internal development tools
+Disallow: /graphify-out/
+
+# Block admin or temp paths if any are added later
+Disallow: /admin/
+Disallow: /tmp/
+
+# Sitemap location
+Sitemap: https://nivinode.com/sitemap.xml
