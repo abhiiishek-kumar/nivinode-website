@@ -527,21 +527,29 @@ window.addEventListener('scroll', () => {
 });
 
 // ─── MOBILE MENU ─────────────────────────────────────────────
+// NOTE: on load, #mobileMenu gets inline style="display:none" (see INIT),
+// which overrides any stylesheet rule like .mobile-menu.show{display:block}.
+// So all open/close paths must control "display" via the inline style too.
 function toggleMobile() {
   const m = document.getElementById('mobileMenu');
   const h = document.querySelector('.hamburger');
   if (!m) return;
-  const isOpen = m.classList.toggle('show');
+  const isOpen = m.style.display === 'block' || m.classList.contains('show');
+  m.classList.toggle('show', !isOpen);
+  m.style.display = isOpen ? 'none' : 'block';
   if (h) {
-    h.classList.toggle('open', isOpen);
-    h.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    h.classList.toggle('open', !isOpen);
+    h.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
   }
 }
 
 function closeMobileMenu() {
   const m = document.getElementById('mobileMenu');
   const h = document.querySelector('.hamburger');
-  if (m) m.classList.remove('show');
+  if (m) {
+    m.classList.remove('show');
+    m.style.display = 'none';
+  }
   if (h) {
     h.classList.remove('open');
     h.setAttribute('aria-expanded', 'false');
@@ -551,9 +559,13 @@ function closeMobileMenu() {
 document.addEventListener('click', function(e) {
   const m = document.getElementById('mobileMenu');
   const h = document.querySelector('.hamburger');
-  if (m && m.classList.contains('show') && !m.contains(e.target) && h && !h.contains(e.target)) {
+  if (m && (m.style.display === 'block' || m.classList.contains('show')) && !m.contains(e.target) && h && !h.contains(e.target)) {
     m.classList.remove('show');
-    if (h) h.classList.remove('open');
+    m.style.display = 'none';
+    if (h) {
+      h.classList.remove('open');
+      h.setAttribute('aria-expanded', 'false');
+    }
   }
 });
 
@@ -595,8 +607,17 @@ function observeElements() {
     entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
     });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-up:not(.visible)').forEach(el => obs.observe(el));
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.fade-up:not(.visible)').forEach((el, i) => {
+    el.style.transitionDelay = (i % 6) * 60 + 'ms';
+    obs.observe(el);
+  });
+
+  document.querySelectorAll('.stagger-item:not(.visible)').forEach((el, i) => {
+    el.style.transitionDelay = (i % 8) * 50 + 'ms';
+    obs.observe(el);
+  });
 }
 
 // ─── WORK FILTER ─────────────────────────────────────────────

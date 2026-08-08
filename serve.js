@@ -8,13 +8,18 @@ const types = {
   '.css': 'text/css',
   '.js': 'application/javascript',
   '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
   '.xml': 'application/xml',
   '.txt': 'text/plain',
   '.json': 'application/json',
 };
 
 http.createServer((req, res) => {
-  const urlPath = req.url.split('?')[0];
+  const urlPath = decodeURIComponent(req.url.split('?')[0]);
   let file = path.join(dir, urlPath === '/' ? 'index.html' : urlPath);
   if (!fs.existsSync(file)) {
     file = path.join(dir, '404.html');
